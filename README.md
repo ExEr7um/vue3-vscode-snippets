@@ -9,7 +9,7 @@
 ![Pinia](https://img.shields.io/badge/Pinia-18181B)
 ![Histoire](https://img.shields.io/badge/Histoire-18181B)
 
-![vue3-vscode-snippets-hero](https://i.imgur.com/qlgaQhl.gif)
+![vue3-vscode-snippets-hero](images/demo.gif)
 
 ## Description
 
