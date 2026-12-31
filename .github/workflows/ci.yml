@@ -22,15 +22,15 @@ jobs:
         run: git diff --exit-code packages/vscode/package.json
 
   check:
-    uses: ExEr7um/workflows/.github/workflows/frontend-vp-check.yml@v0.12.1
+    uses: ExEr7um/workflows/.github/workflows/frontend-vp-check.yml@v0.14.0
 
   lint:
-    uses: ExEr7um/workflows/.github/workflows/frontend-lint.yml@v0.12.1
+    uses: ExEr7um/workflows/.github/workflows/frontend-lint.yml@v0.14.0
     with:
       prettier: false
 
   typecheck:
-    uses: ExEr7um/workflows/.github/workflows/frontend-typecheck.yml@v0.12.1
+    uses: ExEr7um/workflows/.github/workflows/frontend-typecheck.yml@v0.14.0
 
   test:
-    uses: ExEr7um/workflows/.github/workflows/frontend-test.yml@v0.12.1
+    uses: ExEr7um/workflows/.github/workflows/frontend-test.yml@v0.14.0
