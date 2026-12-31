@@ -6,10 +6,11 @@
   "[typescript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
   "[typescriptreact]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
   "[vue]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
-  "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" },
+  "editor.codeActionsOnSave": { "source.fixAll": "explicit" },
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
   "editor.formatOnSaveMode": "file",
+  "eslint.validate": ["javascript", "json", "vue", "typescript", "yaml", "github-actions-workflow"],
   "oxc.disableNestedConfig": true,
   "oxc.enable.oxlint": false,
   "oxc.fmt.disableNestedConfig": true
