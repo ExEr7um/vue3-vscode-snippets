@@ -64,7 +64,7 @@
       ".${1:transitionName}-move,",
       ".${1:transitionName}-enter-active,",
       ".${1:transitionName}-leave-active {",
-      "\ttransition: opacity 0.5s ease;",
+      "\ttransition: all 0.5s ease;",
       "}",
       "",
       ".${1:transitionName}-enter-from,",
