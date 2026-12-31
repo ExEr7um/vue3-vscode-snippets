@@ -10,7 +10,13 @@
     "prefix": "nplugin"
   },
   "Nuxt define server route": {
-    "body": ["export default defineEventHandler((event) => {", "\t${0}", "})"],
+    "body": [
+      "import { defineHandler } from 'nuxt/server'",
+      "",
+      "export default defineHandler((event) => {",
+      "\t${0}",
+      "})"
+    ],
     "description": "Base code for Nuxt server route",
     "prefix": "nserverroute"
   },
@@ -33,13 +39,13 @@
   },
   "Nuxt useLazyAsyncData": {
     "body": [
-      "const { pending, data: ${1:name} } = await useLazyAsyncData('${2:requestKey}', () => \\$fetch('${3:path}'))"
+      "const { status, data: ${1:name} } = await useLazyAsyncData('${2:requestKey}', () => \\$fetch('${3:path}'))"
     ],
     "description": "Nuxt useLazyAsyncData composable",
     "prefix": "nasyncdata-lazy"
   },
   "Nuxt useLazyFetch": {
-    "body": ["const { pending, data: ${1:name} } = await useLazyFetch('${2:path}')"],
+    "body": ["const { status, data: ${1:name} } = await useLazyFetch('${2:path}')"],
     "description": "Nuxt useLazyFetch composable",
     "prefix": "nfetch-lazy"
   },
