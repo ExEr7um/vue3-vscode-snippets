@@ -3,8 +3,14 @@ import type { PstoreConfig, SnippetVariant } from "./types"
 import { defineSnippet } from "./define"
 import { PINIA_APIS } from "./types"
 
-/** Snippet transform turning the file name into a PascalCase store name. */
-export const STORE_NAME = "${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/}"
+/**
+ * Snippet transform turning the file name into a PascalCase store name.
+ *
+ * The snippet adds `use` and `Store` itself, so they are dropped from names
+ * like `useUserStore`, `userStore` or `user.store`.
+ */
+export const STORE_NAME =
+  "${TM_FILENAME_BASE/^(?:use(?=[A-Z]))?(.*?)(?:[-._]store|Store)?$/${1:/pascalcase}/}"
 
 /** Default `pstore` configuration, mirrored by the extension settings. */
 export const PSTORE_DEFAULTS: PstoreConfig = { api: "composition", hmr: true }
