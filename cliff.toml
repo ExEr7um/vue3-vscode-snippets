@@ -17,22 +17,29 @@ body = """
 {% for group, commits in commits | group_by(attribute="group") %}
     ### {{ group | striptags }}
     {% for commit in commits %}
-        - {% if commit.breaking %}⚠️ {% endif %}\
-          {% if commit.scope %}**{{ commit.scope | upper_first }}:** {% endif %}\
+        - {% if commit.scope %}**{{ commit.scope | upper_first }}:** {% endif %}\
           {{ commit.message | upper_first }}\
     {% endfor %}
 {% endfor %}\n
 """
 
 [git]
+commit_preprocessors = [
+  # Details of the breaking changes of `v1.0.0` missing from the commit messages
+  { pattern = "Use Composition API in the default `pstore` snippet", replace = "Use Composition API in the default `pstore` snippet, move the Options API to `pstore-options` and remove `pstore-composition`" },
+  { pattern = "Update minimum VS Code version to `1.100`", replace = "Update minimum VS Code version to `1.100` and drop support for vscode.dev" },
+  # The marketplaces do not link pull requests on their own
+  { pattern = "\\(#(\\d+)\\)", replace = "([#${1}](https://github.com/ExEr7um/vue3-vscode-snippets/pull/${1}))" },
+]
 commit_parsers = [
   { message = "^chore\\(release\\)", skip = true },
   { message = "^chore\\(deps.*\\)", skip = true },
-  { message = "^feat", group = "<!-- 0 -->🚀 Enhancements" },
-  { message = "^fix", group = "<!-- 1 -->🩹 Fixes" },
-  { message = "^refactor", group = "<!-- 2 -->💅 Refactors" },
-  { message = "^docs", group = "<!-- 3 -->📖 Documentation" },
-  { message = "^perf", group = "<!-- 4 -->🔥 Performance" },
-  { message = "^test", group = "<!-- 5 -->✅ Tests" },
-  { message = ".*", group = "<!-- 6 -->🏡 Chore" },
+  { field = "breaking", pattern = "true", group = "<!-- 0 -->⚠️ Breaking Changes" },
+  { message = "^feat", group = "<!-- 1 -->🚀 Enhancements" },
+  { message = "^fix", group = "<!-- 2 -->🩹 Fixes" },
+  { message = "^refactor", group = "<!-- 3 -->💅 Refactors" },
+  { message = "^docs", group = "<!-- 4 -->📖 Documentation" },
+  { message = "^perf", group = "<!-- 5 -->🔥 Performance" },
+  { message = "^test", group = "<!-- 6 -->✅ Tests" },
+  { message = ".*", group = "<!-- 7 -->🏡 Chore" },
 ]
