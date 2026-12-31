@@ -1,0 +1,43 @@
+{
+  "Vue Define Emits": {
+    "body": ["const emit = defineEmits<{", "\t${1:eventName}: [${0}]", "}>()"],
+    "description": "Vue defineEmits",
+    "prefix": "vdefineemits"
+  },
+  "Vue Define Props": {
+    "body": ["defineProps<{", "\t${1:name}: ${2:type}", "}>()"],
+    "description": "Vue defineProps",
+    "prefix": "vdefineprops"
+  },
+  "Vue Define Props with defaults": {
+    "body": [
+      "withDefaults(defineProps<{",
+      "\t${1:name}: ${2:type}",
+      "}>(), {",
+      "\t${1:name}: ${3:defaultValue}",
+      "})"
+    ],
+    "description": "Vue withDefaults(defineProps)",
+    "prefix": "vdefineprops-withdefaults"
+  },
+  "Vue Define Slots": {
+    "body": ["defineSlots<{", "\tdefault: (props: { ${0} }) => any", "}>()"],
+    "description": "Vue defineSlots",
+    "prefix": "vdefineslots"
+  },
+  "Vue Ref typed": {
+    "body": ["const ${1:name} = ref<${2:type}>(${3:initialValue})"],
+    "description": "Vue Ref with generic type argument",
+    "prefix": "vref-typed"
+  },
+  "Vue Single Emit": {
+    "body": ["${1:eventName}: [${0}]"],
+    "description": "Vue single emit for defineEmits",
+    "prefix": "vsingleemit"
+  },
+  "Vue Single Slot": {
+    "body": ["${1:slotName}: (props: { ${0} }) => any"],
+    "description": "Vue single slot for defineSlots",
+    "prefix": "vsingleslot"
+  }
+}

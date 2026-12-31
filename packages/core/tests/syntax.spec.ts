@@ -63,15 +63,17 @@ function expand(body: string): string {
  * Collects the syntax errors of a script snippet.
  *
  * @param code Expanded snippet.
+ * @param extension Extension of the file, `js` rejects the TypeScript syntax.
  * @returns The errors, or an empty list when any of the contexts accepts it.
  */
-function findScriptErrors(code: string): string[] {
+function findScriptErrors(code: string, extension: "js" | "ts" = "ts"): string[] {
   const results = SCRIPT_CONTEXTS.map((context) =>
     (
       ts.transpileModule(
         context.replace("%s", () => code),
         {
           compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ESNext },
+          fileName: `snippet.${extension}`,
           reportDiagnostics: true,
         },
       ).diagnostics ?? []
@@ -160,9 +162,16 @@ const snippets = await readSnippets()
 
 describe("snippet syntax", () => {
   test.each(snippets.filter(([, languages]) => languages.includes("typescript")))(
-    "%s is a valid script",
+    "%s is a valid TypeScript script",
     (_prefix, _languages, body) => {
       expect(findScriptErrors(expand(body))).toStrictEqual([])
+    },
+  )
+
+  test.each(snippets.filter(([, languages]) => languages.includes("javascript")))(
+    "%s is a valid JavaScript script",
+    (_prefix, _languages, body) => {
+      expect(findScriptErrors(expand(body), "js")).toStrictEqual([])
     },
   )
 
@@ -174,5 +183,15 @@ describe("snippet syntax", () => {
 
   test.each(snippets)("%s has no tab stop missing its `$`", (_prefix, _languages, body) => {
     expect(body).not.toMatch(BROKEN_TAB_STOP)
+  })
+})
+
+describe("snippet prefixes", () => {
+  test.each(["css", "html", "javascript", "typescript", "vue"])("are unique in %s", (language) => {
+    const prefixes = snippets
+      .filter(([, languages]) => languages.includes(language))
+      .map(([prefix]) => prefix)
+
+    expect(prefixes).toStrictEqual([...new Set(prefixes)])
   })
 })

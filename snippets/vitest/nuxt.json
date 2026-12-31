@@ -1,29 +1,4 @@
 {
-  "Vitest Nuxt Base": {
-    "body": [
-      "// @vitest-environment nuxt",
-      "import type { VueWrapper } from '@vue/test-utils'",
-      "import { mountSuspended } from '@nuxt/test-utils/runtime'",
-      "import { afterEach, beforeEach, describe, expect, ${1|test,it|} } from 'vitest'",
-      "import ${TM_FILENAME/^([^.]*).*$/${1:/pascalcase}/} from '~/components/${TM_FILENAME/\\..*//}.vue'",
-      "",
-      "describe('${TM_FILENAME/\\..*//}', () => {",
-      "\tlet wrapper: VueWrapper",
-      "\t",
-      "\tbeforeEach(async () => {",
-      "\t\twrapper = await mountSuspended(${TM_FILENAME/^([^.]*).*$/${1:/pascalcase}/})",
-      "\t})",
-      "\t",
-      "\tafterEach(() => {",
-      "\t\twrapper.unmount()",
-      "\t})",
-      "\t",
-      "\t${0}",
-      "})"
-    ],
-    "description": "Base for Vitest file for Nuxt component",
-    "prefix": "vibase-nuxt"
-  },
   "Vitest Nuxt Mock Component": {
     "body": ["mockComponent('${1:componentName}', {", "\tsetup() {", "\t\t${0}", "\t}", "})"],
     "description": "Nuxt Test Utils mockComponent",

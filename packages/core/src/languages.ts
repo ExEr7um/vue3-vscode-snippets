@@ -13,12 +13,16 @@ export const SNIPPET_LANGUAGES: Record<string, string[]> = {
   "histoire/histoire-template": ["html"],
   "nuxt/nuxt-script": ["javascript", "typescript"],
   "nuxt/nuxt-template": ["html"],
+  "vitest/component-js": ["javascript"],
+  "vitest/component-ts": ["typescript"],
   "vitest/nuxt": ["javascript", "typescript"],
   "vitest/vitest": ["javascript", "typescript"],
   "vitest/vue": ["javascript", "typescript"],
   "vue/vue-css": ["css", "less", "scss"],
   "vue/vue-router": ["javascript", "typescript"],
   "vue/vue-script": ["javascript", "typescript"],
+  "vue/vue-script-js": ["javascript"],
+  "vue/vue-script-ts": ["typescript"],
   "vue/vue-template": ["html"],
 }
 

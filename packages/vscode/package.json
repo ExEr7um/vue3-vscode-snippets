@@ -178,6 +178,14 @@
       },
       {
         "language": "javascript",
+        "path": "./snippets/vitest/component-js.json"
+      },
+      {
+        "language": "typescript",
+        "path": "./snippets/vitest/component-ts.json"
+      },
+      {
+        "language": "javascript",
         "path": "./snippets/vitest/nuxt.json"
       },
       {
@@ -227,6 +235,14 @@
       {
         "language": "typescript",
         "path": "./snippets/vue/vue-script.json"
+      },
+      {
+        "language": "javascript",
+        "path": "./snippets/vue/vue-script-js.json"
+      },
+      {
+        "language": "typescript",
+        "path": "./snippets/vue/vue-script-ts.json"
       },
       {
         "language": "html",

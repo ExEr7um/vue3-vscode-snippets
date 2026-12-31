@@ -75,13 +75,6 @@ async function readPrefixes(): Promise<string[]> {
 }
 
 describe("snippets", () => {
-  test("have a unique prefix", async () => {
-    const prefixes = await readPrefixes()
-    const repeated = prefixes.filter((prefix, index) => prefixes.indexOf(prefix) !== index)
-
-    expect(repeated).toStrictEqual([])
-  })
-
   test("are all documented in the README", async () => {
     const documented = await readDocumentedPrefixes()
     const prefixes = await readPrefixes()

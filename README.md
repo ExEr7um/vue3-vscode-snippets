@@ -152,6 +152,8 @@ For example, an Options API store without HMR:
 | `vdefineoptions`            | `defineOptions`                   |
 | `vdefinemodel`              | `defineModel`                     |
 
+In JavaScript `vdefineprops`, `vdefineprops-withdefaults` and `vdefineemits` insert runtime declarations instead of types. `vref-typed`, `vsingleemit`, `vdefineslots` and `vsingleslot` only make sense with types, so they are only offered in TypeScript.
+
 #### CSS
 
 | Snippet                          | Purpose                                      |

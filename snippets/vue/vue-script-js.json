@@ -1,0 +1,24 @@
+{
+  "Vue Define Emits": {
+    "body": ["const emit = defineEmits(['${1:eventName}'])"],
+    "description": "Vue defineEmits",
+    "prefix": "vdefineemits"
+  },
+  "Vue Define Props": {
+    "body": ["defineProps({", "\t${1:name}: ${2:String}", "})"],
+    "description": "Vue defineProps",
+    "prefix": "vdefineprops"
+  },
+  "Vue Define Props with defaults": {
+    "body": [
+      "defineProps({",
+      "\t${1:name}: {",
+      "\t\ttype: ${2:String},",
+      "\t\tdefault: ${3:defaultValue}",
+      "\t}",
+      "})"
+    ],
+    "description": "Vue defineProps with default values",
+    "prefix": "vdefineprops-withdefaults"
+  }
+}
