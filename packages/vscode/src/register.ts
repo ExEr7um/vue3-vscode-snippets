@@ -1,14 +1,18 @@
 import type { ConfigurableSnippet } from "@vue3-snippets/core"
 
-import { buildPreview, isInsideBlock } from "@vue3-snippets/core"
 import * as vscode from "vscode"
+
+/** Matches the opening tag of a Vue SFC block. */
+const BLOCK = /<(?:script|template|style)[\s>]/
+
+/** Matches the tab stops and variables of a snippet body. */
+const SNIPPET_SYNTAX = /\$\{TM_.*?\/\}|\$TM_\w+|\$\{\d+\}/g
 
 /**
  * Registers a completion that inserts a configuration-driven snippet for every
  * language the snippet targets.
  *
- * In Vue files the snippet is only offered at the top level, like the static
- * snippets VS Code filters by the language of the block.
+ * Vue snippets insert a whole file, so they are not offered once it has blocks.
  *
  * @param context Extension context provided by VS Code.
  * @param snippet Snippet definition to register.
@@ -20,10 +24,8 @@ export function registerConfigurableSnippet(
   for (const language of snippet.languages) {
     context.subscriptions.push(
       vscode.languages.registerCompletionItemProvider(language, {
-        provideCompletionItems(document, position) {
-          const textBefore = document.getText().slice(0, document.offsetAt(position))
-
-          if (language === "vue" && isInsideBlock(textBefore)) return []
+        provideCompletionItems(document) {
+          if (language === "vue" && BLOCK.test(document.getText())) return []
 
           const configuration = vscode.workspace.getConfiguration(snippet.section, document)
 
@@ -34,7 +36,7 @@ export function registerConfigurableSnippet(
           item.insertText = new vscode.SnippetString(body)
           item.detail = snippet.detail
           item.documentation = new vscode.MarkdownString(
-            `${snippet.detail}. Can be configured with \`${snippet.section}\` settings.\n\`\`\`${language}\n${buildPreview(body)}\n\`\`\``,
+            `${snippet.detail}. Can be configured with \`${snippet.section}\` settings.\n\`\`\`${language}\n${body.replaceAll(SNIPPET_SYNTAX, "")}\n\`\`\``,
           )
 
           return [item]

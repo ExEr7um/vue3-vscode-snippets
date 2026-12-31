@@ -48,7 +48,7 @@ To see snippets above other suggestions, add this to your `settings.json`:
 
 ### `vbase`
 
-`vbase` can be fully configured in your `settings.json`, so there is no need to remember the other `vbase-*` snippets. By default it inserts a component with `<script setup lang="ts">`, a `<template>` with a `div` root tag and a scoped `SCSS` `<style>` block.
+`vbase` can be fully configured in your `settings.json`, so there is no need to remember the other `vbase-*` snippets. By default it inserts a component with `<script setup lang="ts">`, a `<template>` with a `div` root tag and a scoped `SCSS` `<style>` block. It is only offered in files that have no blocks yet.
 
 | Setting                             | Default                           | Description                                                                                                                      |
 | ----------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |

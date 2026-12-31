@@ -30,7 +30,7 @@ const snippet: ConfigurableSnippet = defineSnippet<{ loud: boolean; what: string
 })
 
 /**
- * Collects the completion items offered at the end of a document.
+ * Collects the completion items offered in a document.
  *
  * @param text Contents of the document.
  * @param language Language of the document.
@@ -39,10 +39,8 @@ const snippet: ConfigurableSnippet = defineSnippet<{ loud: boolean; what: string
 function complete(text = "", language = "vue"): CompletionItem[] {
   const provider = register().find(([registered]) => registered === language)?.[1]
 
-  const document = { getText: () => text, offsetAt: () => text.length }
-
   return provider?.provideCompletionItems(
-    document as never,
+    { getText: () => text } as never,
     undefined as never,
     undefined as never,
     undefined as never,
@@ -112,12 +110,22 @@ describe("registerConfigurableSnippet", () => {
     )
   })
 
-  test("offers nothing inside the blocks of a Vue file", () => {
-    expect(complete("<template>\n")).toStrictEqual([])
-    expect(complete("<template>\n</template>\n")).toHaveLength(1)
+  test("leaves the snippet syntax out of the preview", () => {
+    setSettings({
+      what: "use${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/}Store($TM_FILENAME_BASE)${0}",
+    })
+
+    const [item] = complete()
+
+    expect((item?.documentation as { value: string }).value).toContain("\nUSESTORE()\n")
   })
 
-  test("offers the snippet anywhere in other files", () => {
+  test("offers nothing in a Vue file that has blocks", () => {
+    expect(complete("fake")).toHaveLength(1)
+    expect(complete("<script setup>\nfake\n</script>\n")).toStrictEqual([])
+  })
+
+  test("offers the snippet in any other file", () => {
     expect(complete("const template = `<template>`\n", "typescript")).toHaveLength(1)
   })
 })
