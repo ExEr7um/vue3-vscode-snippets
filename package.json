@@ -17,25 +17,28 @@
   ],
   "type": "module",
   "scripts": {
+    "build": "bun run release && bun run --filter vue-3-vscode-snippets build",
     "check": "vp check",
     "check:fix": "vp check --fix",
-    "eslint": "eslint --max-warnings=0",
-    "eslint:fix": "eslint --max-warnings=0 --fix",
+    "eslint": "eslint --cache --concurrency=auto --max-warnings=0",
+    "eslint:fix": "eslint --cache --concurrency=auto --max-warnings=0 --fix",
     "generate": "bun run scripts/generate-vscode-package.ts",
     "prepare": "vp config && bun run generate",
     "publish": "bun run release && bun run --filter vue-3-vscode-snippets publish:vsce",
     "publish:ovsx": "bun run release && bun run --filter vue-3-vscode-snippets publish:ovsx",
     "release": "bun run generate && bun run scripts/sync-vscode-version.ts",
-    "test": "vp test run",
-    "typecheck": "tsc --noEmit"
+    "test": "vp test run"
   },
   "devDependencies": {
-    "@exer7um/eslint-config": "2.4.0",
-    "@exer7um/vp-config": "0.1.0",
-    "@types/node": "26.1.1",
+    "@exer7um/eslint-config": "2.5.0",
+    "@exer7um/vp-config": "0.2.0",
+    "@types/node": "26.6.12",
     "@types/vscode": "1.100.0",
-    "@vscode/vsce": "3.9.2",
-    "ovsx": "1.0.2",
-    "typescript": "6.0.3"
-  }
+    "@vscode/vsce": "4.1.1",
+    "ovsx": "1.5.1",
+    "typescript": "6.0.3",
+    "vite-plus": "1.12.0",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "bun@1.5.0"
 }

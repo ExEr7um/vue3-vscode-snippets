@@ -49,6 +49,7 @@
   "type": "module",
   "main": "./dist/index.mjs",
   "scripts": {
+    "build": "vsce package --no-dependencies",
     "publish:ovsx": "ovsx publish --no-dependencies",
     "publish:vsce": "vsce publish --no-dependencies",
     "vscode:prepublish": "vp pack"
