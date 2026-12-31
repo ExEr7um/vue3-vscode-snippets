@@ -40,6 +40,19 @@ const ATTRIBUTE = /^[:@]/
 const BROKEN_TAB_STOP = /(?<!\$)\{\d+[:|}]/
 
 /**
+ * Drops the default text of every placeholder, as if the user had replaced it.
+ *
+ * Syntax caught inside a placeholder disappears with it, so a snippet relying
+ * on such syntax stops being valid.
+ *
+ * @param body Snippet body.
+ * @returns The body with bare tab stops.
+ */
+function dropPlaceholders(body: string): string {
+  return body.replaceAll(/\$\{(\d+):(?:\\.|[^\\}])*\}/g, "$${$1}")
+}
+
+/**
  * Expands a snippet body the way an editor would for an untouched insertion.
  *
  * Tab stops without a placeholder become a `value` identifier, so that spots
@@ -171,6 +184,16 @@ describe("snippet syntax", () => {
   )("%s is a valid template", (_prefix, _languages, body) => {
     expect(findTemplateErrors(expand(body))).toStrictEqual([])
   })
+
+  test.each(snippets.filter(([, languages]) => !languages.includes("css")))(
+    "%s stays valid once its placeholders are filled in",
+    (_prefix, languages, body) => {
+      const isTemplate = languages.includes("html") || languages.includes("vue")
+      const code = expand(dropPlaceholders(body))
+
+      expect(isTemplate ? findTemplateErrors(code) : findScriptErrors(code)).toStrictEqual([])
+    },
+  )
 
   test.each(snippets)("%s has no tab stop missing its `$`", (_prefix, _languages, body) => {
     expect(body).not.toMatch(BROKEN_TAB_STOP)

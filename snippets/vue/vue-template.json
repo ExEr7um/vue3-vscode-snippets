@@ -40,7 +40,7 @@
     "prefix": "vstyle"
   },
   "Vue Style Binding Object": {
-    "body": [":style=\"[${2:styleObjectA}, ${3:styleObjectB]}\""],
+    "body": [":style=\"[${1:styleObjectA}, ${2:styleObjectB}]\""],
     "description": "vue inline style binding, objects",
     "prefix": "vstyle-obj"
   },
