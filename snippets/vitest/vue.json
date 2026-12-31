@@ -17,7 +17,7 @@
     "body": [
       "import type { VueWrapper } from '@vue/test-utils'",
       "import { mount } from '@vue/test-utils'",
-      "import { afterEach, beforeEach, describe, expect, test } from 'vitest'",
+      "import { afterEach, beforeEach, describe, expect, ${1|test,it|} } from 'vitest'",
       "import ${TM_FILENAME/\\..*//} from '~/components/${TM_FILENAME/\\..*//}.vue'",
       "",
       "describe('${TM_FILENAME/\\..*//}', () => {",
@@ -30,6 +30,8 @@
       "\tafterEach(() => {",
       "\t\twrapper.unmount()",
       "\t})",
+      "\t",
+      "\t${0}",
       "})"
     ],
     "description": "Base for Vitest file for Vue component",

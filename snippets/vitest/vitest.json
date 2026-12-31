@@ -2,7 +2,7 @@
   "Vitest Base": {
     "body": [
       "// @vitest-environment node",
-      "import { describe, expect, test } from 'vitest'",
+      "import { describe, expect, ${1|test,it|} } from 'vitest'",
       "",
       "describe('${TM_FILENAME/\\..*//}', () => {",
       "\t${0}",
