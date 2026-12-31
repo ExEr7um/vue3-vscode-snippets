@@ -241,5 +241,10 @@
   "icon": "images/vue-logo.png",
   "engines": {
     "vscode": "^1.100.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
   }
 }
