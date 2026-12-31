@@ -1,4 +1,5 @@
 .vscode-test/**
+images/demo.gif
 node_modules/**
 src/**
 tests/**
