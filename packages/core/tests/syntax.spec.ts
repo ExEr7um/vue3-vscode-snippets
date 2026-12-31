@@ -66,7 +66,7 @@ function expand(body: string): string {
   return body
     .replaceAll(/\$\{TM_\w+\/(?:\\.|[^/])*\/(?:\$\{[^}]*\})?\/\w*\}/g, "Name")
     .replaceAll(/\$\{?TM_\w+\}?/g, "Name")
-    .replaceAll(/\$\{\d+:([^}]*)\}/g, "$1")
+    .replaceAll(/\$\{\d+:((?:\\.|[^\\}])*)\}/g, "$1")
     .replaceAll(/\$\{\d+\|(\w+),[\w,]*\|\}/g, "$1")
     .replaceAll(/\$\{\d+\}|\$\d+/g, "value")
     .replaceAll(/\\([$\\}])/g, "$1")
