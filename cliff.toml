@@ -1,0 +1,38 @@
+[changelog]
+header = """
+# Change Log
+
+All notable changes to the "vue3-vscode-snippets" extension will be documented in this file.
+
+"""
+# Only `CHANGELOG.md` needs the version heading: a GitHub release already has one
+body = """
+{% if get_env(name="CHANGELOG", default="false") == "true" %}\
+    ## {{ version }}
+
+{% endif %}\
+{% if previous.version %}\
+    [compare changes](https://github.com/ExEr7um/vue3-vscode-snippets/compare/{{ previous.version }}...{{ version }})
+{% endif %}\
+{% for group, commits in commits | group_by(attribute="group") %}
+    ### {{ group | striptags }}
+    {% for commit in commits %}
+        - {% if commit.breaking %}⚠️ {% endif %}\
+          {% if commit.scope %}**{{ commit.scope | upper_first }}:** {% endif %}\
+          {{ commit.message | upper_first }}\
+    {% endfor %}
+{% endfor %}\n
+"""
+
+[git]
+commit_parsers = [
+  { message = "^chore\\(release\\)", skip = true },
+  { message = "^chore\\(deps.*\\)", skip = true },
+  { message = "^feat", group = "<!-- 0 -->🚀 Enhancements" },
+  { message = "^fix", group = "<!-- 1 -->🩹 Fixes" },
+  { message = "^refactor", group = "<!-- 2 -->💅 Refactors" },
+  { message = "^docs", group = "<!-- 3 -->📖 Documentation" },
+  { message = "^perf", group = "<!-- 4 -->🔥 Performance" },
+  { message = "^test", group = "<!-- 5 -->✅ Tests" },
+  { message = ".*", group = "<!-- 6 -->🏡 Chore" },
+]

@@ -15,6 +15,13 @@ on:
 
 jobs:
   changelog:
-    uses: ExEr7um/workflows/.github/workflows/changelog.yml@v0.12.1
+    uses: ExEr7um/workflows/.github/workflows/git-cliff.yml@v0.14.0
     with:
       updateType: ${{ inputs.updateType }}
+      # The shared config writes the release notes in Russian, so they are rebuilt with the
+      # `cliff.toml` of this project. `CHANGELOG.md`, shown on the marketplaces, is updated too
+      versionCommand: |
+        set -e
+        npm pkg set version="${VERSION#v}"
+        npx --yes git-cliff@2.14.2 --tag "$VERSION" --unreleased --strip all --output "$RUNNER_TEMP/release-notes.md"
+        CHANGELOG=true npx --yes git-cliff@2.14.2 --tag "$VERSION" --unreleased --prepend CHANGELOG.md
