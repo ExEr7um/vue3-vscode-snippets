@@ -50,8 +50,8 @@
   "main": "./dist/index.mjs",
   "scripts": {
     "build": "vsce package --no-dependencies",
-    "publish:ovsx": "ovsx publish --no-dependencies",
-    "publish:vsce": "vsce publish --no-dependencies",
+    "publish:ovsx": "ovsx publish --no-dependencies --skip-duplicate --trusted-publishing",
+    "publish:vsce": "vsce publish --no-dependencies --oidc --skip-duplicate",
     "vscode:prepublish": "vp pack"
   },
   "contributes": {

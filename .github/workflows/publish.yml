@@ -6,8 +6,13 @@ on:
     types: [completed]
 
 jobs:
+  # Trusted Publishing settings of both marketplaces refer to the name of this file
   publish:
-    uses: ExEr7um/workflows/.github/workflows/publish-vscode.yml@v0.12.1
-    secrets:
-      VSCE_PAT: ${{ secrets.VSCE_PAT }}
-      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+    name: Publish the VS Code extension
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: ExEr7um/workflows/.github/actions/publish-vscode@v0.14.0
