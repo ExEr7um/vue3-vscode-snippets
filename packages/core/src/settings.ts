@@ -12,6 +12,8 @@ export interface ConfigurationProperty {
   items?: { enum: readonly string[]; type: "string" }
   /** Description rendered in the editor settings UI. */
   markdownDescription: string
+  /** Lets every folder of a workspace have its own value. */
+  scope: "resource"
   /** JSON type of the setting. */
   type: "array" | "boolean" | "string"
   /** Whether a list setting rejects repeated items. */
@@ -65,6 +67,7 @@ function buildProperty(setting: ResolvedSetting): ConfigurationProperty {
       default: value,
       items: { enum: values ?? [], type: "string" },
       markdownDescription,
+      scope: "resource",
       type: "array",
       uniqueItems: true,
     }
@@ -74,6 +77,7 @@ function buildProperty(setting: ResolvedSetting): ConfigurationProperty {
     default: value,
     ...(values && { enum: values }),
     markdownDescription,
+    scope: "resource",
     type: typeof value === "boolean" ? "boolean" : "string",
   }
 }
