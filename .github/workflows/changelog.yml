@@ -18,8 +18,8 @@ jobs:
     uses: ExEr7um/workflows/.github/workflows/git-cliff.yml@v0.14.0
     with:
       updateType: ${{ inputs.updateType }}
-      # Общий конфиг пишет описание релиза на русском, поэтому оно пересобирается по `cliff.toml`
-      # проекта. Заодно пополняется `CHANGELOG.md`, который показывают маркетплейсы
+      # The shared config writes the release notes in Russian, so they are rebuilt with the
+      # `cliff.toml` of this project. `CHANGELOG.md`, shown on the marketplaces, is updated too
       versionCommand: |
         set -e
         npm pkg set version="${VERSION#v}"

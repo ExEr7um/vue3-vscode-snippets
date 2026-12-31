@@ -5,7 +5,7 @@ header = """
 All notable changes to the "vue3-vscode-snippets" extension will be documented in this file.
 
 """
-# Заголовок с версией нужен только в `CHANGELOG.md`: у релиза GitHub он уже есть
+# Only `CHANGELOG.md` needs the version heading: a GitHub release already has one
 body = """
 {% if get_env(name="CHANGELOG", default="false") == "true" %}\
     ## {{ version }}
