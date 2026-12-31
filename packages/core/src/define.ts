@@ -1,4 +1,4 @@
-import type { ConfigurableSnippet, SnippetDefinition } from "./types"
+import type { ConfigurableSnippet, SettingSchema, SnippetDefinition } from "./types"
 
 /**
  * Erases the configuration type of a snippet definition.
@@ -23,7 +23,10 @@ export function defineSnippet<TConfig extends object>(
     buildBody: (read) =>
       build(
         Object.fromEntries(
-          Object.entries(defaults).map(([key, fallback]) => [key, read(key, fallback)]),
+          definition.settings.map((setting) => [
+            setting.key,
+            resolveSetting(setting, read(setting.key, defaults[setting.key]), defaults),
+          ]),
         ) as TConfig,
       ),
     detail: definition.detail,
@@ -45,4 +48,31 @@ export function defineSnippet<TConfig extends object>(
       ]),
     ),
   }
+}
+
+/**
+ * Falls back to the default when a setting holds a value it does not accept.
+ *
+ * Editors report whatever is written in the settings file, so a `null` or a
+ * misspelled value would otherwise break the completion or leak into the body.
+ * List items are left to the `normalize` step of the snippet.
+ *
+ * @template TConfig Configuration of the snippet.
+ * @param setting Schema of the setting.
+ * @param value Value reported by the editor.
+ * @param defaults Default configuration of the snippet.
+ * @returns The reported value, or the default when it is not valid.
+ */
+function resolveSetting<TConfig extends object>(
+  setting: SettingSchema<TConfig>,
+  value: unknown,
+  defaults: TConfig,
+): unknown {
+  const fallback = defaults[setting.key]
+
+  if (Array.isArray(fallback)) return Array.isArray(value) ? value : fallback
+  if (typeof value !== typeof fallback) return fallback
+  if (setting.enum && !setting.enum.includes(value as string)) return fallback
+
+  return value
 }

@@ -2,7 +2,7 @@ import { describe, expect, test } from "vite-plus/test"
 
 import type { VbaseConfig } from "../src/types"
 
-import { buildVbaseBody, normalizeBlockOrder, VBASE_DEFAULTS } from "../src/vbase"
+import { buildVbaseBody, normalizeBlockOrder, VBASE, VBASE_DEFAULTS } from "../src/vbase"
 
 /**
  * Builds a `vbase` body from the defaults with the given overrides applied.
@@ -146,5 +146,21 @@ describe("normalizeBlockOrder", () => {
       "style",
       "script",
     ])
+  })
+})
+
+describe("VBASE", () => {
+  test.each([
+    ["templateRootTag", "null"],
+    ["blockOrder", "null"],
+    ["blockOrder", '"script"'],
+    ["scriptSetup", '"yes"'],
+    ["styleLang", '"nonsense"'],
+  ])("falls back to the default when %s is set to %s", (name, json) => {
+    const body = VBASE.buildBody((key, fallback) =>
+      key === name ? (JSON.parse(json) as unknown) : fallback,
+    )
+
+    expect(body).toBe(build())
   })
 })
