@@ -5,7 +5,7 @@
     "prefix": "hcontrols-base"
   },
   "Histoire controls - Button": {
-    "body": ["<HstButton class='htw-p-2'>", "\t$0", "</HstButton>"],
+    "body": ["<HstButton>", "\t$0", "</HstButton>"],
     "description": "Histoire controls - Button",
     "prefix": "hcontrols-button"
   },
