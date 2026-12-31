@@ -2,10 +2,11 @@
   "Vitest Test Component": {
     "body": [
       "{",
-      "\ttemplate: '${0}'",
-      "\t\tdata() {",
-      "\t\t\treturn {",
-      "\t\t${2:variable}",
+      "\ttemplate: '${1}',",
+      "\tdata() {",
+      "\t\treturn {",
+      "\t\t\t${2:variable}",
+      "\t\t}",
       "\t}",
       "}"
     ],
