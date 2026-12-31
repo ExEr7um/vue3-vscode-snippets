@@ -1,3 +1,4 @@
+export { buildPreview, isInsideBlock } from "./completion"
 export { defineSnippet } from "./define"
 export { GENERATED_FILES } from "./generate"
 export { GENERATED_SNIPPETS, SNIPPET_LANGUAGES } from "./languages"

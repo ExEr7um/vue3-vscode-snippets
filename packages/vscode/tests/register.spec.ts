@@ -5,7 +5,7 @@ import { defineSnippet } from "@vue3-snippets/core"
 import { beforeEach, describe, expect, test } from "vite-plus/test"
 
 import { registerConfigurableSnippet } from "../src/register"
-import { languages, setSettings } from "./mocks/vscode"
+import { languages, setSettings, workspace } from "./mocks/vscode"
 
 const snippet: ConfigurableSnippet = defineSnippet<{ loud: boolean; what: string }>({
   buildBody: (config) => `${config.what}${config.loud ? "!" : ""}`,
@@ -30,19 +30,32 @@ const snippet: ConfigurableSnippet = defineSnippet<{ loud: boolean; what: string
 })
 
 /**
- * Builds the completion item the first registered provider offers.
+ * Collects the completion items offered at the end of a document.
  *
- * @returns The inserted snippet body.
+ * @param text Contents of the document.
+ * @param language Language of the document.
+ * @returns The items offered by the provider of the language.
  */
-function complete(): string {
-  const [[, provider]] = register()
+function complete(text = "", language = "vue"): CompletionItem[] {
+  const provider = register().find(([registered]) => registered === language)?.[1]
 
-  const [item] = provider.provideCompletionItems(
-    undefined as never,
+  const document = { getText: () => text, offsetAt: () => text.length }
+
+  return provider?.provideCompletionItems(
+    document as never,
     undefined as never,
     undefined as never,
     undefined as never,
   ) as CompletionItem[]
+}
+
+/**
+ * Reads the body the only offered completion item inserts.
+ *
+ * @returns The inserted snippet body.
+ */
+function insert(): string {
+  const [item] = complete()
 
   return (item?.insertText as { value: string }).value
 }
@@ -73,14 +86,7 @@ describe("registerConfigurableSnippet", () => {
   })
 
   test("builds a completion item from the snippet definition", () => {
-    const [[, provider]] = register()
-
-    const [item] = provider.provideCompletionItems(
-      undefined as never,
-      undefined as never,
-      undefined as never,
-      undefined as never,
-    ) as CompletionItem[]
+    const [item] = complete()
 
     expect(item?.label).toBe("fake")
     expect(item?.detail).toBe("Fake snippet")
@@ -88,12 +94,30 @@ describe("registerConfigurableSnippet", () => {
   })
 
   test("falls back to the defaults when nothing is configured", () => {
-    expect(complete()).toBe("BODY")
+    expect(insert()).toBe("BODY")
   })
 
   test("reads every setting of the section", () => {
     setSettings({ loud: true, what: "hello" })
 
-    expect(complete()).toBe("HELLO!")
+    expect(insert()).toBe("HELLO!")
+  })
+
+  test("reads the settings of the folder the document belongs to", () => {
+    complete()
+
+    expect(workspace.getConfiguration).toHaveBeenLastCalledWith(
+      "vueSnippets.fake",
+      expect.objectContaining({ getText: expect.any(Function) as unknown }),
+    )
+  })
+
+  test("offers nothing inside the blocks of a Vue file", () => {
+    expect(complete("<template>\n")).toStrictEqual([])
+    expect(complete("<template>\n</template>\n")).toHaveLength(1)
+  })
+
+  test("offers the snippet anywhere in other files", () => {
+    expect(complete("const template = `<template>`\n", "typescript")).toHaveLength(1)
   })
 })
