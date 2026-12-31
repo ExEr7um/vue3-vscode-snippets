@@ -2,6 +2,20 @@ import { vi } from "vite-plus/test"
 
 const state = { settings: new Map<string, unknown>() }
 
+/** Mock of the `vscode.CompletionItem` class. */
+export class CompletionItem {
+  detail?: string
+  documentation?: MarkdownString
+  insertText?: SnippetString
+  kind: number
+  label: string
+
+  constructor(label: string, kind: number) {
+    this.label = label
+    this.kind = kind
+  }
+}
+
 /** Mock of the `vscode.MarkdownString` class. */
 export class MarkdownString {
   value: string
@@ -17,20 +31,6 @@ export class SnippetString {
 
   constructor(value: string) {
     this.value = value
-  }
-}
-
-/** Mock of the `vscode.CompletionItem` class. */
-export class CompletionItem {
-  detail?: string
-  documentation?: MarkdownString
-  insertText?: SnippetString
-  kind: number
-  label: string
-
-  constructor(label: string, kind: number) {
-    this.label = label
-    this.kind = kind
   }
 }
 

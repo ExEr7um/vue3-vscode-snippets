@@ -17,10 +17,11 @@
   ],
   "type": "module",
   "scripts": {
+    "build": "bun run release && bun run --filter vue-3-vscode-snippets build",
     "check": "vp check",
     "check:fix": "vp check --fix",
-    "eslint": "eslint --max-warnings=0",
-    "eslint:fix": "eslint --max-warnings=0 --fix",
+    "eslint": "eslint --cache --concurrency=auto --max-warnings=0",
+    "eslint:fix": "eslint --cache --concurrency=auto --max-warnings=0 --fix",
     "generate": "bun run scripts/generate-vscode-package.ts",
     "prepare": "vp config && bun run generate",
     "publish": "bun run release && bun run --filter vue-3-vscode-snippets publish:vsce",
@@ -32,10 +33,16 @@
   "devDependencies": {
     "@exer7um/eslint-config": "2.4.0",
     "@exer7um/vp-config": "0.1.0",
-    "@types/node": "26.1.1",
+    "@types/node": "26.6.12",
     "@types/vscode": "1.100.0",
-    "@vscode/vsce": "3.9.2",
-    "ovsx": "1.0.2",
-    "typescript": "6.0.3"
-  }
+    "@vscode/vsce": "4.1.1",
+    "ovsx": "1.5.1",
+    "typescript": "npm:typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.3",
+    "vite-plus": "1.12.0",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "typescript": "npm:typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.3"
+  },
+  "packageManager": "bun@1.5.0"
 }
