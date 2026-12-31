@@ -37,13 +37,14 @@ const SCRIPT_CONTEXTS = [
 const ATTRIBUTE = /^[:@]/
 
 /** Matches a tab stop that lost its `$` and would be inserted as plain text. */
-const BROKEN_TAB_STOP = /(?<!\$)\{\d+[:}]/
+const BROKEN_TAB_STOP = /(?<!\$)\{\d+[:|}]/
 
 /**
  * Expands a snippet body the way an editor would for an untouched insertion.
  *
  * Tab stops without a placeholder become a `value` identifier, so that spots
- * left for the user to fill do not count as syntax errors.
+ * left for the user to fill do not count as syntax errors. A choice becomes its
+ * first option.
  *
  * @param body Snippet body.
  * @returns The inserted text.
@@ -53,6 +54,7 @@ function expand(body: string): string {
     .replaceAll(/\$\{TM_\w+\/(?:\\.|[^/])*\/(?:\$\{[^}]*\})?\/\w*\}/g, "Name")
     .replaceAll(/\$\{?TM_\w+\}?/g, "Name")
     .replaceAll(/\$\{\d+:([^}]*)\}/g, "$1")
+    .replaceAll(/\$\{\d+\|(\w+),[\w,]*\|\}/g, "$1")
     .replaceAll(/\$\{\d+\}|\$\d+/g, "value")
     .replaceAll(/\\([$\\}])/g, "$1")
 }
