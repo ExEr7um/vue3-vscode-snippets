@@ -176,20 +176,18 @@ Example — an Options API store without HMR:
 
 ### Nuxt Script
 
-| Snippet                | Purpose                                  |
-| ---------------------- | ---------------------------------------- |
-| `nfetch`               | `useFetch` composable                    |
-| `nfetch-lazy`          | `useLazyFetch` composable                |
-| `nasyncdata`           | `useAsyncData` composable                |
-| `nasyncdata-lazy`      | `useLazyAsyncData` composable            |
-| `npagemeta`            | `definePageMeta` composable              |
-| `nseo`                 | `useSeoMeta` composable                  |
-| `nseo-template`        | `useSeoMeta` composable - Template       |
-| `nseo-server`          | `useServerSeoMeta` composable            |
-| `nseo-server-template` | `useServerSeoMeta` composable - Template |
-| `nplugin`              | Base code for Nuxt plugin                |
-| `nmiddleware`          | Base code for Nuxt middleware            |
-| `nserverroute`         | Base code for Nuxt server route          |
+| Snippet           | Purpose                            |
+| ----------------- | ---------------------------------- |
+| `nfetch`          | `useFetch` composable              |
+| `nfetch-lazy`     | `useLazyFetch` composable          |
+| `nasyncdata`      | `useAsyncData` composable          |
+| `nasyncdata-lazy` | `useLazyAsyncData` composable      |
+| `npagemeta`       | `definePageMeta` composable        |
+| `nseo`            | `useSeoMeta` composable            |
+| `nseo-template`   | `useSeoMeta` composable - Template |
+| `nplugin`         | Base code for Nuxt plugin          |
+| `nmiddleware`     | Base code for Nuxt middleware      |
+| `nserverroute`    | Base code for Nuxt server route    |
 
 ### Histoire
 
