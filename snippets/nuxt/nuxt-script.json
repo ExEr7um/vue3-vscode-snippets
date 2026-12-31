@@ -10,13 +10,7 @@
     "prefix": "nplugin"
   },
   "Nuxt define server route": {
-    "body": [
-      "import { defineHandler } from 'nuxt/server'",
-      "",
-      "export default defineHandler((event) => {",
-      "\t${0}",
-      "})"
-    ],
+    "body": ["export default defineEventHandler((event) => {", "\t${0}", "})"],
     "description": "Base code for Nuxt server route",
     "prefix": "nserverroute"
   },
