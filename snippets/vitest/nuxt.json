@@ -4,7 +4,7 @@
       "// @vitest-environment nuxt",
       "import type { VueWrapper } from '@vue/test-utils'",
       "import { mountSuspended } from '@nuxt/test-utils/runtime'",
-      "import { afterEach, beforeEach, describe, expect } from 'vitest'",
+      "import { afterEach, beforeEach, describe, expect, test } from 'vitest'",
       "import ${TM_FILENAME/\\..*//} from '~/components/${TM_FILENAME/\\..*//}.vue'",
       "",
       "describe('${TM_FILENAME/\\..*//}', () => {",
