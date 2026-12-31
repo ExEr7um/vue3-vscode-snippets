@@ -2,21 +2,25 @@
   "name": "vue-3-vscode-snippets",
   "displayName": "Vue 3 VS Code Snippets",
   "version": "0.8.0",
-  "description": "Vue 3 snippets for VS Code",
+  "description": "100+ snippets for Vue 3, Vue Router, Pinia, Nuxt, Vitest and Histoire",
   "categories": [
     "Snippets"
   ],
   "keywords": [
     "Composition API",
+    "Histoire",
     "Nuxt",
     "Nuxt 3",
     "Nuxt 3 snippets",
+    "Nuxt 4",
     "Nuxt snippets",
     "Pinia",
     "Pinia snippets",
+    "Vitest",
     "Vue",
     "Vue 3",
     "Vue 3 snippets",
+    "Vue Router",
     "Vue Snippets"
   ],
   "author": {
