@@ -36,7 +36,7 @@ The first letters of a prefix tell what the snippet is for:
 | Vitest and Test Utils | `vi`   | `vibase`       |
 | Histoire              | `h`    | `hbase`        |
 
-Snippets are only suggested where they fit: template ones inside `<template>`, script ones inside `<script>` and in `.js` and `.ts` files, CSS ones inside `<style>`, and `vbase` at the top level of a `.vue` file.
+Snippets are only suggested where they fit: template ones inside `<template>`, script ones inside `<script>` and in `.js` and `.ts` files, CSS ones inside `<style>` written in CSS, SCSS or Less, and `vbase` at the top level of a `.vue` file.
 
 To see snippets above other suggestions, add this to your `settings.json`:
 
