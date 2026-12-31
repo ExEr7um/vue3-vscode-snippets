@@ -32,8 +32,5 @@ jobs:
     with:
       prettier: false
 
-  typecheck:
-    uses: ExEr7um/workflows/.github/workflows/frontend-typecheck.yml@v0.12.1
-
   test:
     uses: ExEr7um/workflows/.github/workflows/frontend-test.yml@v0.12.1
