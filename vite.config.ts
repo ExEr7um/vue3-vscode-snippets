@@ -10,7 +10,11 @@ import { defineConfig } from "vite-plus"
 export default defineConfig({
   check: defineCheckConfig(),
   fmt: defineFmtConfig(),
-  lint: defineLintConfig({ options: { typeAware: true, typeCheck: true } }),
+  lint: defineLintConfig({
+    // Has its own dependencies, which are not installed with the rest of the repository
+    ignorePatterns: ["demo"],
+    options: { typeAware: true, typeCheck: true },
+  }),
   staged: defineStagedConfig({}, { eslint: "*.{vue,js,jsx,cjs,mjs,ts,json,yaml}" }),
   test: {
     alias: {

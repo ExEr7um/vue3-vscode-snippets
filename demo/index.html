@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      :root {
+        --bg: #0c1614;
+        --win: #111d1a;
+        --bar: #0e1916;
+        --line: #21352f;
+        --text: #e4efea;
+        --dim: #7d968d;
+        --vue: #42b883;
+      }
+      body {
+        width: 800px;
+        height: 520px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter Variable", sans-serif;
+        position: relative;
+      }
+      #caption {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        top: 20px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #title {
+        font-size: 21px;
+        font-weight: 650;
+        letter-spacing: -0.015em;
+      }
+      #keys {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      kbd {
+        font:
+          600 13px "JetBrains Mono Variable",
+          monospace;
+        min-width: 26px;
+        height: 28px;
+        padding: 0 8px;
+        border-radius: 7px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #1a2b26;
+        border: 1px solid #2c463e;
+        border-bottom-width: 3px;
+        color: var(--text);
+      }
+      kbd.accent {
+        background: var(--vue);
+        border-color: #2f8f64;
+        color: #06140e;
+      }
+      #stage {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        top: 68px;
+        bottom: 26px;
+        display: flex;
+        gap: 14px;
+      }
+      .win {
+        flex: 1 1 0;
+        min-width: 0;
+        background: var(--win);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .bar {
+        height: 38px;
+        flex: none;
+        background: var(--bar);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: stretch;
+      }
+      .dots {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        padding: 0 16px;
+      }
+      .dots i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #2c463e;
+      }
+      .tab {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 0 16px;
+        font-size: 13px;
+        color: var(--text);
+        background: var(--win);
+        border: solid var(--line);
+        border-width: 0 1px;
+        box-shadow: inset 0 2px 0 var(--vue);
+      }
+      .tab svg {
+        width: 14px;
+        height: 14px;
+      }
+      .editor {
+        flex: 1;
+        min-height: 0;
+        padding-top: 8px;
+      }
+      #left {
+        display: none;
+      }
+      body.split #left {
+        display: flex;
+      }
+      body.split #right .dots {
+        display: none;
+      }
+      body.split .suggest-widget {
+        left: 44px !important;
+        width: 296px !important;
+      }
+      body.split .suggest-widget .monaco-list-row .right {
+        display: none !important;
+      }
+      body.split .suggest-widget {
+        width: 200px !important;
+      }
+      body.split #left {
+        flex-grow: 0.92;
+      }
+      #card {
+        position: absolute;
+        inset: 0;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        pointer-events: none;
+      }
+      #card svg {
+        width: 68px;
+        height: 68px;
+      }
+      #card h1 {
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+      #card .chips {
+        display: flex;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      #card .chips span {
+        font-size: 14px;
+        font-weight: 550;
+        color: #b9d0c6;
+        border: 1px solid #2c463e;
+        background: #14231f;
+        border-radius: 99px;
+        padding: 6px 14px;
+      }
+      .monaco-editor,
+      .monaco-editor .margin,
+      .monaco-editor-background {
+        outline: none !important;
+      }
+      .monaco-editor .suggest-widget {
+        border-radius: 8px !important;
+        overflow: hidden;
+      }
+      .monaco-editor .suggest-widget .monaco-list {
+        border-radius: 7px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="caption">
+      <div id="title"></div>
+      <div id="keys"></div>
+    </div>
+    <div id="stage">
+      <div class="win" id="left">
+        <div class="bar"><div class="tab"></div></div>
+        <div class="editor"></div>
+      </div>
+      <div class="win" id="right">
+        <div class="bar">
+          <div class="dots">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+          <div class="tab"></div>
+        </div>
+        <div class="editor"></div>
+      </div>
+    </div>
+    <div id="card"></div>
+    <script type="module" src="./page.ts"></script>
+  </body>
+</html>
