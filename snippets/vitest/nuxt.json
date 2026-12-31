@@ -23,8 +23,8 @@
     "prefix": "vibase-nuxt"
   },
   "Vitest Nuxt Mock Component": {
-    "body": ["mockComponent('${0}')"],
-    "description": "nuxt-vitest mockComponent",
+    "body": ["mockComponent('${1:componentName}', {", "\tsetup() {", "\t\t${0}", "\t}", "})"],
+    "description": "Nuxt Test Utils mockComponent",
     "prefix": "vimockcomponent"
   },
   "Vitest Nuxt Mock Import": {
@@ -35,17 +35,17 @@
       "\t}",
       "})"
     ],
-    "description": "nuxt-vitest mockNuxtImport",
+    "description": "Nuxt Test Utils mockNuxtImport",
     "prefix": "vimocknuxtimport"
   },
   "Vitest Nuxt Mount Suspended": {
     "body": ["const wrapper = await mountSuspended(${0})"],
-    "description": "nuxt-vitest mountSuspended",
+    "description": "Nuxt Test Utils mountSuspended",
     "prefix": "vimount-suspended"
   },
   "Vitest Nuxt Register Endpoint": {
-    "body": ["registerEndpoint('/${1:endpoint}/', () => {", "\t{0}", "})"],
-    "description": "nuxt-vitest registerEndpoint",
+    "body": ["registerEndpoint('/${1:endpoint}/', () => {", "\t${0}", "})"],
+    "description": "Nuxt Test Utils registerEndpoint",
     "prefix": "viregisterendpoint"
   }
 }

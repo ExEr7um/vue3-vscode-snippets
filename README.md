@@ -241,12 +241,12 @@ Example — an Options API store without HMR:
 
 ### Vitest Nuxt
 
-| Snippet              | Purpose                        |
-| -------------------- | ------------------------------ |
-| `vimount-suspended`  | nuxt-vitest `mountSuspended`   |
-| `vimocknuxtimport`   | nuxt-vitest `mockNuxtImport`   |
-| `vimockcomponent`    | nuxt-vitest `mockComponent`    |
-| `viregisterendpoint` | nuxt-vitest `registerEndpoint` |
+| Snippet              | Purpose                            |
+| -------------------- | ---------------------------------- |
+| `vimount-suspended`  | Nuxt Test Utils `mountSuspended`   |
+| `vimocknuxtimport`   | Nuxt Test Utils `mockNuxtImport`   |
+| `vimockcomponent`    | Nuxt Test Utils `mockComponent`    |
+| `viregisterendpoint` | Nuxt Test Utils `registerEndpoint` |
 
 ## Contributing
 
