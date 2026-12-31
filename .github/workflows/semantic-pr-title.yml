@@ -1,4 +1,4 @@
-name: Семантический заголовок PR
+name: Semantic PR Title
 
 on:
   pull_request:
@@ -11,4 +11,4 @@ on:
 
 jobs:
   semantic-pr-title:
-    uses: ExEr7um/workflows/.github/workflows/semantic-pr-title.yml@v0.12.1
+    uses: ExEr7um/workflows/.github/workflows/semantic-pr-title.yml@v0.14.0
