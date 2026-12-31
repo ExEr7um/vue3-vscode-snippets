@@ -6,9 +6,9 @@ on:
     types: [completed]
 
 jobs:
-  # Имя этого файла указано в настройках Trusted Publishing обоих маркетплейсов
+  # Trusted Publishing settings of both marketplaces refer to the name of this file
   publish:
-    name: Публикация расширения VSCode
+    name: Publish the VS Code extension
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     permissions:
