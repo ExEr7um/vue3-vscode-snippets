@@ -11,7 +11,7 @@ export default defineConfig({
   check: defineCheckConfig(),
   fmt: defineFmtConfig(),
   lint: defineLintConfig(),
-  staged: defineStagedConfig({}, { eslint: "*.{vue,js,jsx,cjs,mjs,ts,json}" }),
+  staged: defineStagedConfig({}, { eslint: "*.{vue,js,jsx,cjs,mjs,ts,json,yaml}" }),
   test: {
     alias: {
       vscode: fileURLToPath(new URL("packages/vscode/tests/mocks/vscode.ts", import.meta.url)),
