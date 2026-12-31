@@ -29,7 +29,7 @@
       "withDefaults(defineProps<{",
       "\t${1:name}: ${2:type}",
       "}>(), {",
-      "\t${1:name}: ${3:default}",
+      "\t${1:name}: ${3:defaultValue}",
       "})"
     ],
     "description": "Vue withDefaults(defineProps)",
@@ -96,7 +96,7 @@
     "prefix": "vsingleemit"
   },
   "Vue Single Slot": {
-    "body": ["\t${1:slotName}: (props: { ${0} }) => any"],
+    "body": ["${1:slotName}: (props: { ${0} }) => any"],
     "description": "Vue single slot for defineSlots",
     "prefix": "vsingleslot"
   },
