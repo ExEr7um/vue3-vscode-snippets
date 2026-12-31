@@ -1,38 +1,54 @@
 # Vue 3 VS Code Snippets
 
-![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/exer7um.vue-3-vscode-snippets?labelColor=18181B&color=4FC08D)
-![Visual Studio Marketplace Installs](https://img.shields.io/visual-studio-marketplace/i/exer7um.vue-3-vscode-snippets?labelColor=18181B&color=4FC08D)
-![GitHub](https://img.shields.io/github/license/ExEr7um/vue3-vscode-snippets?labelColor=18181B&color=4FC08D)
-![Vue Version](https://img.shields.io/badge/Vue-3-4FC08D?labelColor=18181B&logo=vuedotjs)
-![Nuxt Version](https://img.shields.io/badge/Nuxt-3-4FC08D?labelColor=18181B&logo=nuxtdotjs)
-![Vitest](https://img.shields.io/badge/Vitest-18181B?logo=vitest)
-![Pinia](https://img.shields.io/badge/Pinia-18181B)
-![Histoire](https://img.shields.io/badge/Histoire-18181B)
+100+ snippets for Vue 3, Vue Router, Pinia, Nuxt, Vitest and Histoire.
 
-![vue3-vscode-snippets-hero](images/demo.gif)
+[![VS Marketplace version](https://vsmarketplacebadges.dev/version-short/exer7um.vue-3-vscode-snippets.svg?labelColor=18181B&color=4FC08D)](https://marketplace.visualstudio.com/items?itemName=exer7um.vue-3-vscode-snippets)
+[![VS Marketplace installs](https://vsmarketplacebadges.dev/installs-short/exer7um.vue-3-vscode-snippets.svg?labelColor=18181B&color=4FC08D)](https://marketplace.visualstudio.com/items?itemName=exer7um.vue-3-vscode-snippets)
+[![VS Marketplace rating](https://vsmarketplacebadges.dev/rating-short/exer7um.vue-3-vscode-snippets.svg?labelColor=18181B&color=4FC08D)](https://marketplace.visualstudio.com/items?itemName=exer7um.vue-3-vscode-snippets&ssr=false#review-details)
+[![Open VSX downloads](https://img.shields.io/open-vsx/dt/exer7um/vue-3-vscode-snippets?labelColor=18181B&color=4FC08D&label=Open%20VSX%20downloads)](https://open-vsx.org/extension/exer7um/vue-3-vscode-snippets)
+[![License](https://img.shields.io/github/license/ExEr7um/vue3-vscode-snippets?labelColor=18181B&color=4FC08D)](https://github.com/ExEr7um/vue3-vscode-snippets/blob/main/LICENSE)
 
-## Description
+![Typing vbase, vfor, vdefineprops and pstore, then changing what vbase inserts in the settings](images/demo.gif)
 
-These snippets were made to speed up Vue 3 development. With it you can write boilerplate code infinitely faster.
-
-> I took my inspiration from [vue-vscode-snippets](https://github.com/sdras/vue-vscode-snippets) extension made by @sdras.
->
-> A lot of snippets here were taken from that extension and then improved by me to be more useful with Vue 3 (and Vue 3 only).
-
-### Supported versions
-
-- Vue 3
+- **Made for Vue 3 only**: `<script setup>`, typed macros, Vapor mode and Composition API stores.
+- **Configurable**: choose what [`vbase`](#vbase) and [`pstore`](#pstore) insert, down to the order of the blocks.
+- **Tested**: the script and template snippets are checked with the TypeScript and Vue compilers.
 
 ## Installation
 
-- You can do it by finding `Vue 3 VSCode Snippets` by `exer7um` in VS Code marketplace and clicking install.
-- Or you can follow [that link](https://marketplace.visualstudio.com/items?itemName=exer7um.vue-3-vscode-snippets) and click install.
+- **VS Code**: install it from the [VS Marketplace](https://marketplace.visualstudio.com/items?itemName=exer7um.vue-3-vscode-snippets), or search for `Vue 3 VS Code Snippets` in the Extensions view.
+- **Cursor, Windsurf, VSCodium** and other editors based on VS Code: install it from [Open VSX](https://open-vsx.org/extension/exer7um/vue-3-vscode-snippets).
+- **Command line**: `code --install-extension exer7um.vue-3-vscode-snippets`
+
+VS Code 1.100 or newer is required, along with [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar), which adds support for `.vue` files.
+
+## Usage
+
+Type a prefix, pick the snippet and press `Tab` to insert it. Press `Tab` again to go through its placeholders.
+
+The first letters of a prefix tell what the snippet is for:
+
+| Snippets for          | Prefix | Example        |
+| --------------------- | ------ | -------------- |
+| Vue and Vue Router    | `v`    | `vdefineprops` |
+| Pinia                 | `p`    | `pstore`       |
+| Nuxt                  | `n`    | `nfetch`       |
+| Vitest and Test Utils | `vi`   | `vibase`       |
+| Histoire              | `h`    | `hbase`        |
+
+Snippets are only suggested where they fit: template ones inside `<template>`, script ones inside `<script>` and in `.js` and `.ts` files, CSS ones inside `<style>`, and `vbase` at the top level of a `.vue` file.
+
+To see snippets above other suggestions, add this to your `settings.json`:
+
+```json
+{ "editor.snippetSuggestions": "top" }
+```
 
 ## Configuration
 
 ### `vbase`
 
-The `vbase` snippet can be fully configured in your `settings.json`, so you can make it produce exactly the base file you want without reaching for the other `vbase-*` snippets. Without any configuration it produces a Vue SFC with `<script setup lang="ts">`, a `<template>` with a `div` root tag and a scoped `SCSS` `<style>` block.
+`vbase` can be fully configured in your `settings.json`, so there is no need to remember the other `vbase-*` snippets. By default it inserts a component with `<script setup lang="ts">`, a `<template>` with a `div` root tag and a scoped `SCSS` `<style>` block.
 
 | Setting                             | Default                           | Description                                                                                                                      |
 | ----------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -44,7 +60,7 @@ The `vbase` snippet can be fully configured in your `settings.json`, so you can 
 | `vueSnippets.vbase.templateRootTag` | `"div"`                           | Root tag wrapping the cursor inside `<template>` (empty string omits the wrapper)                                                |
 | `vueSnippets.vbase.blockOrder`      | `["script", "template", "style"]` | Order of the blocks; blocks not listed are omitted                                                                               |
 
-Example — `<script setup>` without TypeScript, template first, plain unscoped CSS:
+For example, `<script setup>` without TypeScript, template first, plain unscoped CSS:
 
 ```json
 {
@@ -57,14 +73,14 @@ Example — `<script setup>` without TypeScript, template first, plain unscoped 
 
 ### `pstore`
 
-The `pstore` snippet is configurable too. Without any configuration it produces a Composition API Pinia store with an `acceptHMRUpdate` block.
+`pstore` is configurable too. By default it inserts a Composition API Pinia store with an `acceptHMRUpdate` block.
 
 | Setting                  | Default         | Description                                                                                 |
 | ------------------------ | --------------- | ------------------------------------------------------------------------------------------- |
 | `vueSnippets.pstore.api` | `"composition"` | API style: `composition` (setup function) or `options` (`state`/`getters`/`actions` object) |
 | `vueSnippets.pstore.hmr` | `true`          | Add the `acceptHMRUpdate` block                                                             |
 
-Example — an Options API store without HMR:
+For example, an Options API store without HMR:
 
 ```json
 { "vueSnippets.pstore.api": "options", "vueSnippets.pstore.hmr": false }
@@ -72,7 +88,11 @@ Example — an Options API store without HMR:
 
 ## Snippets
 
-### `.vue` files
+[Vue](#vue) · [Vue Router](#vue-router) · [Pinia](#pinia) · [Nuxt](#nuxt) · [Vitest](#vitest) · [Histoire](#histoire)
+
+### Vue
+
+#### Component
 
 | Snippet       | Purpose                                                                                            |
 | ------------- | -------------------------------------------------------------------------------------------------- |
@@ -86,7 +106,7 @@ Example — an Options API store without HMR:
 | `vbase-vapor` | Base for Vue 3 File with `<script vapor>`, `TypeScript` and `SCSS`                                 |
 | `vbase-js`    | Base for Vue 3 File with `<script setup>`, `JavaScript` and `SCSS`                                 |
 
-### Template
+#### Template
 
 | Snippet        | Purpose                                |
 | -------------- | -------------------------------------- |
@@ -106,33 +126,33 @@ Example — an Options API store without HMR:
 | `vrlink-param` | Router link with param                 |
 | `vsuspense`    | Suspense wrapper with fallback content |
 
-### Script
+#### Script
 
-| Snippet                     | Purpose                              |
-| --------------------------- | ------------------------------------ |
-| `vref`                      | Vue `ref`                            |
-| `vref-typed`                | Vue `ref` with generic type argument |
-| `vreactive`                 | Vue `reactive`                       |
-| `vcomputed`                 | Vue `computed`                       |
-| `vwatch`                    | Watcher                              |
-| `vwatcheffect`              | Watch Effect                         |
-| `vonmounted`                | onMounted hook                       |
-| `vonbeforemount`            | onBeforeMount hook                   |
-| `vonbeforeupdate`           | onBeforeUpdate hook                  |
-| `vonupdated`                | onUpdated hook                       |
-| `vonerrorcaptured`          | onErrorCaptured hook                 |
-| `vonunmounted`              | onUnmounted hook                     |
-| `vonbeforeunmount`          | onBeforeUnmount hook                 |
-| `vdefineprops`              | Define props                         |
-| `vdefineprops-withdefaults` | Define props with defaults           |
-| `vdefineemits`              | Define emits                         |
-| `vsingleemit`               | Single emit for defineEmits          |
-| `vdefineslots`              | Define slots                         |
-| `vsingleslot`               | Single slot for defineSlots          |
-| `vdefineoptions`            | Define Options                       |
-| `vdefinemodel`              | Define Model                         |
+| Snippet                     | Purpose                           |
+| --------------------------- | --------------------------------- |
+| `vref`                      | `ref`                             |
+| `vref-typed`                | `ref` with generic type argument  |
+| `vreactive`                 | `reactive`                        |
+| `vcomputed`                 | `computed`                        |
+| `vwatch`                    | `watch`                           |
+| `vwatcheffect`              | `watchEffect`                     |
+| `vonmounted`                | `onMounted` hook                  |
+| `vonbeforemount`            | `onBeforeMount` hook              |
+| `vonbeforeupdate`           | `onBeforeUpdate` hook             |
+| `vonupdated`                | `onUpdated` hook                  |
+| `vonerrorcaptured`          | `onErrorCaptured` hook            |
+| `vonunmounted`              | `onUnmounted` hook                |
+| `vonbeforeunmount`          | `onBeforeUnmount` hook            |
+| `vdefineprops`              | `defineProps`                     |
+| `vdefineprops-withdefaults` | `defineProps` with `withDefaults` |
+| `vdefineemits`              | `defineEmits`                     |
+| `vsingleemit`               | Single emit for `defineEmits`     |
+| `vdefineslots`              | `defineSlots`                     |
+| `vsingleslot`               | Single slot for `defineSlots`     |
+| `vdefineoptions`            | `defineOptions`                   |
+| `vdefinemodel`              | `defineModel`                     |
 
-### CSS
+#### CSS
 
 | Snippet                          | Purpose                                      |
 | -------------------------------- | -------------------------------------------- |
@@ -143,6 +163,21 @@ Example — an Options API store without HMR:
 | `vcss-transition-group`          | Vue Transition Group styles                  |
 | `vcss-transition-group-tailwind` | Vue Transition Group styles for Tailwind CSS |
 
+### Vue Router
+
+| Snippet              | Purpose                             |
+| -------------------- | ----------------------------------- |
+| `vrouter`            | Vue Router base                     |
+| `vroute-named`       | Route with code splitting           |
+| `vscrollbehavior`    | `scrollBehavior`                    |
+| `vbeforeeach`        | Global guard `beforeEach`           |
+| `vbeforeresolve`     | Global guard `beforeResolve`        |
+| `vaftereach`         | Global guard `afterEach`            |
+| `vbeforeenter`       | Per-route guard `beforeEnter`       |
+| `vbeforerouteenter`  | Component guard `beforeRouteEnter`  |
+| `vbeforerouteupdate` | Component guard `beforeRouteUpdate` |
+| `vbeforerouteleave`  | Component guard `beforeRouteLeave`  |
+
 ### Pinia
 
 | Snippet                | Purpose                                                                                                |
@@ -152,29 +187,16 @@ Example — an Options API store without HMR:
 | `pstore-nohmr`         | Base code needed for a Pinia store file without HMR                                                    |
 | `pstore-options-nohmr` | Base code needed for a Pinia store file with Options API and without HMR                               |
 
-### Vue Router
+### Nuxt
 
-| Snippet              | Purpose                                         |
-| -------------------- | ----------------------------------------------- |
-| `vrouter`            | Vue Router base                                 |
-| `vroute-named`       | Vue Router route with per route code-splitting  |
-| `vscrollbehavior`    | Vue Router `scrollBehavior`                     |
-| `vbeforeeach`        | Vue Router global guards `beforeEach`           |
-| `vbeforeresolve`     | Vue Router global guards `beforeResolve`        |
-| `vaftereach`         | Vue Router global guards `afterEach`            |
-| `vbeforeenter`       | Vue Router per-route guard `beforeEnter`        |
-| `vbeforerouteenter`  | Vue Router component guards `beforeRouteEnter`  |
-| `vbeforerouteupdate` | Vue Router component guards `beforeRouteUpdate` |
-| `vbeforerouteleave`  | Vue Router component guards `beforeRouteLeave`  |
-
-### Nuxt Template
+#### Nuxt template
 
 | Snippet       | Purpose                     |
 | ------------- | --------------------------- |
 | `nlink`       | Nuxt router link            |
 | `nlink-param` | Nuxt router link with param |
 
-### Nuxt Script
+#### Nuxt script
 
 | Snippet           | Purpose                            |
 | ----------------- | ---------------------------------- |
@@ -188,6 +210,44 @@ Example — an Options API store without HMR:
 | `nplugin`         | Base code for Nuxt plugin          |
 | `nmiddleware`     | Base code for Nuxt middleware      |
 | `nserverroute`    | Base code for Nuxt server route    |
+
+### Vitest
+
+| Snippet                   | Purpose                                 |
+| ------------------------- | --------------------------------------- |
+| `vibase`                  | Base for Vitest file                    |
+| `vibase-vue`              | Base for Vitest file for Vue component  |
+| `vibase-nuxt`             | Base for Vitest file for Nuxt component |
+| `videscribe`              | `describe`                              |
+| `videscribe-concurrent`   | `describe` - Concurrent                 |
+| `viit`                    | `it`                                    |
+| `viit-concurrent`         | `it` - Concurrent                       |
+| `viit-async`              | `it` - Async                            |
+| `viit-async-concurrent`   | `it` - Async Concurrent                 |
+| `viit-todo`               | `it` - Todo                             |
+| `vitest`                  | `test`                                  |
+| `vitest-concurrent`       | `test` - Concurrent                     |
+| `vitest-async`            | `test` - Async                          |
+| `vitest-async-concurrent` | `test` - Async Concurrent               |
+| `vitest-todo`             | `test` - Todo                           |
+| `visnapshot`              | `toMatchSnapshot`                       |
+| `visnapshot-inline`       | `toMatchInlineSnapshot`                 |
+
+#### Vue Test Utils
+
+| Snippet       | Purpose                  |
+| ------------- | ------------------------ |
+| `vimount`     | Vue Test Utils `mount`   |
+| `vicomponent` | Vue Test Utils Component |
+
+#### Nuxt Test Utils
+
+| Snippet              | Purpose                            |
+| -------------------- | ---------------------------------- |
+| `vimount-suspended`  | Nuxt Test Utils `mountSuspended`   |
+| `vimocknuxtimport`   | Nuxt Test Utils `mockNuxtImport`   |
+| `vimockcomponent`    | Nuxt Test Utils `mockComponent`    |
+| `viregisterendpoint` | Nuxt Test Utils `registerEndpoint` |
 
 ### Histoire
 
@@ -208,52 +268,21 @@ Example — an Options API store without HMR:
 | `hcontrols-text`        | Histoire controls - Text             |
 | `hcontrols-textarea`    | Histoire controls - Textarea         |
 
-### Vitest
-
-| Snippet                   | Purpose                                 |
-| ------------------------- | --------------------------------------- |
-| `vibase`                  | Base for Vitest file                    |
-| `vibase-vue`              | Base for Vitest file for Vue component  |
-| `vibase-nuxt`             | Base for Vitest file for Nuxt component |
-| `videscribe`              | Vitest Describe                         |
-| `videscribe-concurrent`   | Vitest Describe - Concurrent            |
-| `viit`                    | Vitest It                               |
-| `viit-concurrent`         | Vitest It - Concurrent                  |
-| `viit-async`              | Vitest It - Async                       |
-| `viit-async-concurrent`   | Vitest It - Async Concurrent            |
-| `viit-todo`               | Vitest It - Todo                        |
-| `vitest`                  | Vitest Test                             |
-| `vitest-concurrent`       | Vitest Test - Concurrent                |
-| `vitest-async`            | Vitest Test - Async                     |
-| `vitest-async-concurrent` | Vitest Test - Async Concurrent          |
-| `vitest-todo`             | Vitest Test - Todo                      |
-| `visnapshot`              | Vitest Match Snapshot                   |
-| `visnapshot-inline`       | Vitest Match Snapshot - Inline          |
-
-### Vitest Vue
-
-| Snippet       | Purpose                  |
-| ------------- | ------------------------ |
-| `vimount`     | Vue Test Utils `mount`   |
-| `vicomponent` | Vue Test Utils Component |
-
-### Vitest Nuxt
-
-| Snippet              | Purpose                            |
-| -------------------- | ---------------------------------- |
-| `vimount-suspended`  | Nuxt Test Utils `mountSuspended`   |
-| `vimocknuxtimport`   | Nuxt Test Utils `mockNuxtImport`   |
-| `vimockcomponent`    | Nuxt Test Utils `mockComponent`    |
-| `viregisterendpoint` | Nuxt Test Utils `registerEndpoint` |
-
 ## Contributing
 
-This is an open source project open to anyone. Contributors are welcome on [GitHub](https://github.com/exer7um/vue3-vscode-snippets).
+Ideas, bug reports and pull requests are welcome on [GitHub](https://github.com/ExEr7um/vue3-vscode-snippets).
 
-If you are contributing a snippet, please be sure to add the documentation for it in the tables in the `README`, the pull request cannot be accepted without this addition. Thanks!
+To add a snippet:
+
+1. Run `bun install`.
+2. Add the snippet to a file in `snippets`.
+3. Add it to the tables above.
+4. Run `bun run test`: it checks the syntax of the snippet and that it is documented.
+
+## Credits
+
+Inspired by [vue-vscode-snippets](https://github.com/sdras/vue-vscode-snippets) by Sarah Drasner. Many snippets started there and were then reworked for Vue 3.
 
 ## License
 
-Copyright © 2022 Vasily Kuzin.
-
-This project is [MIT](https://github.com/ExEr7um/vue3-vscode-snippets/blob/main/LICENSE) licensed.
+[MIT](https://github.com/ExEr7um/vue3-vscode-snippets/blob/main/LICENSE) © 2022 Vasily Kuzin
