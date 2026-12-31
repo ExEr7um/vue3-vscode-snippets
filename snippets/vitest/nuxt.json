@@ -46,7 +46,7 @@
     "prefix": "vimount-suspended"
   },
   "Vitest Nuxt Register Endpoint": {
-    "body": ["registerEndpoint('/${1:endpoint}/', () => {", "\t${0}", "})"],
+    "body": ["registerEndpoint('/${1:endpoint}', () => {", "\t${0}", "})"],
     "description": "Nuxt Test Utils registerEndpoint",
     "prefix": "viregisterendpoint"
   }
