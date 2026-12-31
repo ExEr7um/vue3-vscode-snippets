@@ -23,5 +23,6 @@ jobs:
       versionCommand: |
         set -e
         npm pkg set version="${VERSION#v}"
+        (cd packages/vscode && npm pkg set version="${VERSION#v}")
         npx --yes git-cliff@2.14.2 --tag "$VERSION" --unreleased --strip all --output "$RUNNER_TEMP/release-notes.md"
         CHANGELOG=true npx --yes git-cliff@2.14.2 --tag "$VERSION" --unreleased --prepend CHANGELOG.md
