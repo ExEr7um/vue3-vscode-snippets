@@ -10,7 +10,7 @@
     "prefix": "vclass-ter"
   },
   "Vue Component with Props Binding": {
-    "body": ["<${1:component} :${1:propName}=\"${0}\"></${1:component}>"],
+    "body": ["<${1:component} :${2:propName}=\"${0}\"></${1:component}>"],
     "description": "component element with props",
     "prefix": "vel-props"
   },
@@ -20,7 +20,7 @@
     "prefix": "vimg"
   },
   "Vue Named Slot": {
-    "body": ["<template #${0:name}>${1:defaultcontent}</template>"],
+    "body": ["<template #${1:name}>${0:defaultcontent}</template>"],
     "description": "named slot",
     "prefix": "vslot-named"
   },
