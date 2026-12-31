@@ -49,7 +49,7 @@ const BROKEN_TAB_STOP = /(?<!\$)\{\d+[:|}]/
  * @returns The body with bare tab stops.
  */
 function dropPlaceholders(body: string): string {
-  return body.replaceAll(/\$\{(\d+):[^}]*\}/g, "$${$1}")
+  return body.replaceAll(/\$\{(\d+):(?:\\.|[^\\}])*\}/g, "$${$1}")
 }
 
 /**
