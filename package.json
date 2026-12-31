@@ -24,8 +24,8 @@
     "eslint:fix": "eslint --cache --concurrency=auto --max-warnings=0 --fix",
     "generate": "bun run scripts/generate-vscode-package.ts",
     "prepare": "vp config && bun run generate",
-    "publish": "bun run release && bun run --filter vue-3-vscode-snippets publish:vsce",
     "publish:ovsx": "bun run release && bun run --filter vue-3-vscode-snippets publish:ovsx",
+    "publish:vsce": "bun run release && bun run --filter vue-3-vscode-snippets publish:vsce",
     "release": "bun run generate && bun run scripts/sync-vscode-version.ts",
     "test": "vp test run"
   },
