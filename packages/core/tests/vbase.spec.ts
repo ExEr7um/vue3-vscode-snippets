@@ -75,6 +75,12 @@ describe("buildVbaseBody", () => {
     expect(build({ templateRootTag: "" })).toContain("<template>\n\t${0}\n</template>")
   })
 
+  test("keeps the attributes of the template root tag out of the closing tag", () => {
+    expect(build({ templateRootTag: 'div class="page"' })).toContain(
+      '<template>\n\t<div class="page">\n\t\t${0}\n\t</div>\n</template>',
+    )
+  })
+
   test("escapes snippet syntax in the template root tag", () => {
     expect(build({ templateRootTag: "div$1" })).toContain(String.raw`<div\$1>`)
   })
@@ -146,6 +152,10 @@ describe("normalizeBlockOrder", () => {
       "style",
       "script",
     ])
+  })
+
+  test.each([[[]], [["nonsense"]]])("falls back to the default order for %j", (order) => {
+    expect(normalizeBlockOrder(order)).toStrictEqual(["script", "template", "style"])
   })
 })
 

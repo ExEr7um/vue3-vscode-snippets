@@ -143,13 +143,16 @@ export function buildVbaseBody(config: VbaseConfig): string {
  * Drops unknown and duplicated entries from a configured block order.
  *
  * @param order Block order to normalize, possibly holding arbitrary values.
- * @returns The known blocks, each kept at its first position.
+ * @returns The known blocks, each kept at its first position, or the default
+ * order when there are none: a snippet inserting nothing would be useless.
  */
 export function normalizeBlockOrder(order: readonly string[]): Block[] {
-  return order.filter(
+  const blocks = order.filter(
     (block, index): block is Block =>
       BLOCKS.includes(block as Block) && order.indexOf(block) === index,
   )
+
+  return blocks.length > 0 ? blocks : [...BLOCKS]
 }
 
 /**
@@ -187,15 +190,18 @@ function buildStyleBlock(config: VbaseConfig): string {
 /**
  * Builds the `<template>` block of the `vbase` snippet.
  *
+ * The root tag may hold attributes, which only belong to the opening tag.
+ *
  * @param config Resolved `vbase` configuration.
  * @returns The `<template>` block snippet text.
  */
 function buildTemplateBlock(config: VbaseConfig): string {
   const tag = escapeSnippetText(config.templateRootTag.trim())
+  const [name] = tag.split(" ", 1)
 
-  if (!tag) return "<template>\n\t${0}\n</template>"
+  if (!name) return "<template>\n\t${0}\n</template>"
 
-  return `<template>\n\t<${tag}>\n\t\t\${0}\n\t</${tag}>\n</template>`
+  return `<template>\n\t<${tag}>\n\t\t\${0}\n\t</${name}>\n</template>`
 }
 
 /**
