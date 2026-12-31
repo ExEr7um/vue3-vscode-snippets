@@ -211,6 +211,8 @@ For example, an Options API store without HMR:
 | `nmiddleware`     | Base code for Nuxt middleware      |
 | `nserverroute`    | Base code for Nuxt server route    |
 
+`nserverroute` imports `defineEventHandler` from `nuxt/server`, which works in Nuxt 4.6 and newer, including Nuxt 5. In older versions the function is auto-imported: the import is selected after inserting the snippet, so press `Backspace` to remove it.
+
 ### Vitest
 
 | Snippet                   | Purpose                                 |
