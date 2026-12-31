@@ -45,7 +45,7 @@
     "prefix": "vbeforeresolve"
   },
   "Vue Router beforeRouteEnter": {
-    "body": ["beforeRouteEnter(to, from, next) {", "\tnext((vm) => {", "\t\t${0}", "\t})", "},"],
+    "body": ["beforeRouteEnter(to, from) {", "\t${0}", "},"],
     "description": "Vue Router component guards beforeRouteEnter",
     "prefix": "vbeforerouteenter"
   },
